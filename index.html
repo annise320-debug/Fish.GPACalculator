@@ -518,13 +518,13 @@ function welcome(){$('wName').value=st.name||'';$('welcome').hidden=false;
  $('wTitle').textContent=(st.name||'').trim()?fill(L().wTn):L().wT;
  quote(false);clearInterval(qT);qT=setInterval(()=>{if($('welcome').hidden)clearInterval(qT);else quote(true)},6000)}
 $('quote').onclick=()=>quote(true);
-$('wForm').addEventListener('submit',e=>{e.preventDefault();clearInterval(qT);st.name=$('wName').value;save();$('welcome').hidden=true;renderInfo();talk(L().m.hi,'wink')});
+$('wForm').addEventListener('submit',e=>{e.preventDefault();clearInterval(qT);st.name=$('wName').value;save();$('welcome').hidden=true;renderInfo();show('calc');window.scrollTo(0,0);talk(L().m.hi,'wink')});
 $('rename').onclick=welcome;
 
 $('bubs').innerHTML=[[8,10,0],[26,14,2.2],[50,9,4.1],[66,16,1.2]].map(([l,s,d])=>`<i class="bub" style="left:${l}%;bottom:26px;width:${s}px;height:${s}px;animation-delay:${d}s"></i>`).join('');
 applyLang();
-show(location.hash==='#history'?'hist':location.hash==='#info'?'info':'calc');
-if(typeof st.name!=='string')welcome();else if(view==='calc')talk(L().m.back);
+show('calc');
+welcome();
 }
 </script>
 </body>
